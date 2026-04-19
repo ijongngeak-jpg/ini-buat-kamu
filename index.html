@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Vina Apriliani - Colorful Premium</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --bg-silk: #fff9f5;
+            --gold: #d4af37;
+            --text: #444;
+            --soft-pink: #ffc6ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-silk);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- DEKORASI TAMBAHAN --- */
+        #heart-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--soft-pink);
+            opacity: 0.6;
+            animation: floatHeart 5s linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* --- BACKGROUND BALON --- */
+        #balloon-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .balloon-bg {
+            position: absolute;
+            bottom: -150px;
+            width: 40px;
+            height: 55px;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: floatUp 8s linear infinite;
+        }
+
+        .balloon-bg::before {
+            content: ""; position: absolute; bottom: -20px; left: 50%;
+            width: 2px; height: 20px; background: rgba(0,0,0,0.1);
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(-120vh) rotate(20deg); }
+        }
+
+        /* --- CONTAINER UTAMA --- */
+        .card {
+            width: 90%;
+            max-width: 450px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1), inset 0 0 20px rgba(212, 175, 55, 0.1);
+            border: 2px solid white;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* Dekorasi Sudut Kartu */
+        .card::before, .card::after {
+            content: "✨";
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+        .card::before { top: 20px; left: 20px; }
+        .card::after { bottom: 20px; right: 20px; }
+
+        section {
+            position: absolute;
+            padding: 30px;
+            width: 100%;
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        section.active { display: flex; animation: fadeIn 0.8s ease forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BENDERA WARNA WARNI --- */
+        .flag-row {
+            display: flex;
+            justify-content: center;
+            position: absolute;
+            top: -10px; width: 100%;
+        }
+        .flag {
+            width: 25px; height: 35px;
+            clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+            margin: 0 2px;
+            animation: swing 1.5s infinite alternate ease-in-out;
+        }
+        @keyframes swing {
+            from { transform: rotate(-10deg); origin: top; }
+            to { transform: rotate(10deg); origin: top; }
+        }
+
+        /* --- CONTENT STYLE --- */
+        h1 { font-family: 'Playfair Display', serif; color: #b8860b; font-size: 2.2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.05); }
+        .romantic-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; line-height: 1.7; color: #555; }
+        
+        .btn-next {
+            margin-top: 25px;
+            padding: 12px 35px;
+            background: linear-gradient(45deg, #d4af37, #f1c27d);
+            color: white; border: none; border-radius: 50px;
+            font-weight: bold; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-next:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6); }
+
+        /* --- KUE --- */
+        .cake {
+            width: 140px; height: 90px; background: #ffe4e1;
+            border-radius: 15px 15px 0 0; position: relative; margin-top: 40px;
+            border-bottom: 6px solid #f4978e;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .cake::after { /* Krim Kue */
+            content: ""; position: absolute; top: 10px; left: 0; width: 100%; height: 15px;
+            background: #fff; border-radius: 50px; opacity: 0.5;
+        }
+        .candle { width: 8px; height: 30px; background: repeating-linear-gradient(45deg, #d4af37, #d4af37 5px, #fff 5px, #fff 10px); position: absolute; top: -30px; left: 50%; transform: translateX(-50%); border-radius: 3px; }
+        .flame { width: 12px; height: 18px; background: orange; border-radius: 50% 50% 20% 20%; position: absolute; top: -20px; animation: glow 0.5s infinite alternate; filter: blur(1px); }
+        
+        @keyframes glow { 
+            from { transform: scale(1); opacity: 0.8; box-shadow: 0 0 10px orange; } 
+            to { transform: scale(1.2); opacity: 1; box-shadow: 0 0 20px gold; } 
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="balloon-container"></div>
+    <div id="heart-container"></div>
+
+    <div class="card">
+        <section id="part1" class="active">
+            <span style="font-size: 3rem;">🎁</span>
+            <h3 style="letter-spacing: 5px; font-weight: 300; margin-bottom: 10px; color: var(--gold);">Hai sayang</h3>
+            <p>Aku punya kejutan kecil untukmu...</p>
+            <button class="btn-next" onclick="nextPart(2)">BUKA ✉️</button>
+        </section>
+
+        <section id="part2">
+            <div class="flag-row" id="flagContainer"></div>
+            <h3 style="font-weight: 300; letter-spacing: 3px; margin-top: 20px;">HAPPY BIRTHDAY</h3>
+            <h1>Vina Apriliani</h1>
+            <p style="margin-top: 15px;">Semoga setiap langkahmu selalu dipenuhi cahaya, kebahagiaan, dan kasih sayang.</p>
+            <button class="btn-next" onclick="nextPart(3)">DARI HATIKU</button>
+        </section>
+
+        <section id="part3">
+            <span style="font-size: 2.5rem; margin-bottom: 10px;">✨❤️✨</span>
+            <p class="romantic-text">
+                "Di hari spesialmu ini, aku ingin kamu tahu bahwa kamu adalah hal terindah yang pernah hadir di hidupku. Terima kasih telah menjadi alasan aku tersenyum setiap hari."
+            </p>
+            <button class="btn-next" onclick="nextPart(4)">WISH UNTUKMU</button>
+        </section>
+
+        <section id="part4">
+            <div class="cake">
+                <div class="candle"><div class="flame" id="mainFlame"></div></div>
+            </div>
+            <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.8rem; margin-top: 25px; color: #e63946;">I Love You</h2>
+            <p style="font-style: italic; margin-top: 5px;">"Make a wish and blow the candle."</p>
+            <button class="btn-next" onclick="finalCelebrate(this)">TIUP LILIN ✨</button>
+        </section>
+    </div>
+
+    <script>
+        const balloonColors = ['#ffadad', '#ffd6a5', '#fdffb6', '#caffbf', '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff'];
+        
+        // Animasi Balon
+        function createBalloon() {
+            const b = document.createElement('div');
+            b.className = 'balloon-bg';
+            b.style.left = Math.random() * 100 + 'vw';
+            b.style.backgroundColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            b.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.getElementById('balloon-container').appendChild(b);
+            setTimeout(() => { b.remove(); }, 10000);
+        }
+        setInterval(createBalloon, 700);
+
+        // Animasi Hati Melayang
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'floating-heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('heart-container').appendChild(h);
+            setTimeout(() => { h.remove(); }, 5000);
+        }
+        setInterval(createHeart, 1000);
+
+        // Inisialisasi Bendera
+        const flagContainer = document.getElementById('flagContainer');
+        for(let i=0; i<10; i++) {
+            const f = document.createElement('div');
+            f.className = 'flag';
+            f.style.backgroundColor = balloonColors[i % balloonColors.length];
+            f.style.animationDelay = (i * 0.1) + 's';
+            flagContainer.appendChild(f);
+        }
+
+        // Navigasi
+        function nextPart(p) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById('part' + p).classList.add('active');
+            
+            // Trigger confetti kecil setiap pindah halaman
+            confetti({
+                particleCount: 40,
+                spread: 50,
+                origin: { y: 0.8 },
+                colors: [balloonColors[p % 8]]
+            });
+        }
+
+        // Perayaan Akhir
+        function finalCelebrate(btn) {
+            // Matikan lilin
+            document.getElementById('mainFlame').classList.add('hidden');
+            btn.innerHTML = "HAPPY BIRTHDAY! 🎉";
+            btn.style.background = "#e63946";
+
+            // Kembang api confetti yang meriah
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            setTimeout(() => {
+                alert("Selamat Ulang Tahun Vina Apriliani! ❤️ Semoga hari-harimu selalu bahagia!");
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
